@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>INFO A1 - Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dashboard-styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body oncontextmenu="return false;">
+
+  <!-- Loading -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <span id="loading-text">Memuat dashboard...</span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="a1-badge" id="brandBadge">A1</div>
+      <div class="brand-text" id="brandName">INFO A1</div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>ACTIVE</span>
+      </div>
+      <button type="button" class="icon-header-btn" id="notifBellBtn" onclick="openNotifModal()" aria-label="Notifikasi">
+        🔔
+        <span class="notif-badge hidden" id="notifBadge">0</span>
+      </button>
+      <button type="button" class="icon-header-btn" id="menuToggle" onclick="openPlatformModal(true)" aria-label="Pilih Perangkat">☰</button>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main class="container" id="spa-view-container"></main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button type="button" class="nav-item active" id="nav-home" onclick="switchTab('home')">
+        <span>HOME</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-panel" onclick="switchTab('panel')">
+        <span>PANEL</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-account" onclick="switchTab('account')">
+        <span>AKUN</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Pilih Perangkat -->
+  <div class="modal-overlay" id="platformModal">
+    <div class="chamfer-card modal-box">
+      <div class="card-inner">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">Pilih Perangkat</div>
+            <div class="modal-sub">Pilih platform yang kamu gunakan untuk membuka ujian.</div>
+          </div>
+          <button type="button" class="modal-close" id="modalCloseBtn" onclick="closePlatformModal()" style="display:none;">✕</button>
+        </div>
+
+        <button type="button" class="choice-card" id="choice-android" onclick="selectFromModal('android')">
+          <div class="choice-top">
+            <span id="choice-android-title">Android (CEB)</span>
+            <span id="choice-android-icon"></span>
+          </div>
+          <div class="choice-sub" id="choice-android-sub">CEB - CBT EXAM BROWSER</div>
+        </button>
+
+        <button type="button" class="choice-card" id="choice-ios" onclick="selectFromModal('ios')">
+          <div class="choice-top">
+            <span id="choice-ios-title">iOS / iPhone (SEB)</span>
+            <span id="choice-ios-icon"></span>
+          </div>
+          <div class="choice-sub" id="choice-ios-sub">SEB - SAFE EXAM BROWSER</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Notifikasi Admin -->
+  <div class="modal-overlay" id="notifModal">
+    <div class="chamfer-card modal-box">
+      <div class="card-inner">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">NOTIFIKASI ADMIN</div>
+            <div class="modal-sub">Info dan pembaruan terbaru dari admin.</div>
+          </div>
+          <button type="button" class="modal-close" onclick="closeNotifModal()">✕</button>
+        </div>
+        <div id="notifModalList">
+          <div class="modal-sub" style="text-align:center;padding:14px 0;">Belum ada notifikasi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Views (load sebelum common SPA) -->
+  <script src="./views_home.js"></script>
+  <script src="./views_panel.js"></script>
+  <script src="./views_account.js"></script>
+  <script src="./dashboard-common-spa.js"></script>
+</body>
+</html>
